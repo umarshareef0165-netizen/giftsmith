@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiftSmith — A Four-Agent AI Gift Concierge</title>
+<meta name="description" content="Four AI agents turn 'I don't know what to buy them' into a complete, budgeted gift plan. Built on Netlify Server for Netlify Unwrapped, Track 1: Gifting.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="badge">🎄 Netlify Unwrapped · Track 1 · Gifting</div>
+  <h1>Gift<span class="gold">Smith</span></h1>
+  <p class="tagline">Four AI agents. One perfect gift plan.</p>
+  <p class="sub">Tell us about them — our Profiler, Curator, Budget and Wishlist agents turn
+    &ldquo;I don&rsquo;t know what to buy&rdquo; into a complete, budgeted gift plan.
+    No account, no waiting, free.</p>
+  <ol class="how">
+    <li><b>1</b> Tell us about them</li>
+    <li><b>2</b> Answer 3 quick questions</li>
+    <li><b>3</b> Watch the agents work</li>
+    <li><b>4</b> Unwrap your plan</li>
+  </ol>
+</header>
+
+<main>
+  <!-- STEP 1 — the brief -->
+  <section id="step-brief" class="card step">
+    <h2>Who are you buying for?</h2>
+    <form id="brief-form">
+      <div class="grid2">
+        <label>Recipient&rsquo;s name <span class="opt">(optional)</span>
+          <input type="text" id="f-name" maxlength="40" placeholder="e.g. Dad">
+        </label>
+        <label>Relationship
+          <select id="f-rel">
+            <option value="dad">Dad</option>
+            <option value="mum">Mum</option>
+            <option value="partner">Partner</option>
+            <option value="friend" selected>Friend</option>
+            <option value="sibling">Sibling</option>
+            <option value="colleague">Colleague</option>
+            <option value="kid">Child / teen</option>
+            <option value="grandparent">Grandparent</option>
+          </select>
+        </label>
+        <label>Age
+          <select id="f-age">
+            <option value="">Prefer not to say</option>
+            <option value="teen">Under 18</option>
+            <option value="20s">In their 20s</option>
+            <option value="30s" selected>In their 30s</option>
+            <option value="40s">In their 40s</option>
+            <option value="50plus">50 or older</option>
+          </select>
+        </label>
+        <label>Occasion
+          <select id="f-occasion">
+            <option value="christmas" selected>Christmas</option>
+            <option value="birthday">Birthday</option>
+            <option value="anniversary">Anniversary</option>
+            <option value="housewarming">Housewarming</option>
+            <option value="graduation">Graduation</option>
+            <option value="thankyou">Thank-you</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>What are they into? <span class="opt">(pick as many as you like)</span></legend>
+        <div id="interest-chips" class="chips"></div>
+      </fieldset>
+
+      <label class="budget-label">Budget: <b id="budget-out">$50</b>
+        <input type="range" id="f-budget" min="10" max="500" step="5" value="50">
+        <span class="range-ends"><span>$10</span><span>$500</span></span>
+      </label>
+
+      <fieldset>
+        <legend>What kind of gift?</legend>
+        <div class="chips" id="vibe-chips">
+          <button type="button" class="chip" data-vibe="practical">Practical</button>
+          <button type="button" class="chip" data-vibe="sentimental">Sentimental</button>
+          <button type="button" class="chip" data-vibe="fun">Fun</button>
+          <button type="button" class="chip" data-vibe="luxury">Luxury</button>
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input type="checkbox" id="f-hard">
+        <span>They&rsquo;re <b>hard to buy for</b> — they already have everything</span>
+      </label>
+
+      <label>Anything else? <span class="opt">(optional)</span>
+        <textarea id="f-note" rows="2" maxlength="200" placeholder="e.g. She loves quiet mornings and hates tech"></textarea>
+      </label>
+
+      <button type="submit" class="btn primary big">Ask the agents &rarr;</button>
+      <p id="brief-error" class="error" hidden></p>
+    </form>
+
+    <div class="examples">
+      <p>Or try one in a click:</p>
+      <div id="example-buttons" class="chips"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 — profiler questions -->
+  <section id="step-questions" class="card step" hidden>
+    <h2>The Profiler Agent has 3 quick questions</h2>
+    <p class="muted">Your answers sharpen the plan. Skip any question you like.</p>
+    <div id="question-list"></div>
+    <button id="run-agents" class="btn primary big">Run the agents &rarr;</button>
+  </section>
+
+  <!-- STEP 3 — agents at work -->
+  <section id="step-agents" class="card step" hidden>
+    <h2>The agents are on it</h2>
+    <p id="agent-status" class="muted">Profiler is reading the brief&hellip;</p>
+    <div id="agent-cards" class="agents"></div>
+  </section>
+
+  <!-- STEP 4 — the gift plan -->
+  <section id="step-plan" class="step" hidden>
+    <div class="card plan-head">
+      <h2 id="plan-title">A gift plan for someone special</h2>
+      <p id="plan-sub" class="muted"></p>
+      <div id="budget-panel" class="budget"></div>
+    </div>
+    <div class="plan-actions">
+      <button id="unwrap-all" class="btn">🎁 Unwrap all</button>
+      <button id="copy-link" class="btn">🔗 Copy wishlist link</button>
+      <button id="start-over" class="btn ghost">Start over</button>
+    </div>
+    <p id="copy-note" class="muted center" hidden>Link copied — send it to anyone.</p>
+    <div id="gift-grid" class="gift-grid"></div>
+    <details class="card traces">
+      <summary>Why these gifts? See the agents&rsquo; reasoning</summary>
+      <div id="trace-list"></div>
+    </details>
+  </section>
+
+  <!-- Shared-wishlist view (opened from a link) -->
+  <section id="wishlist-view" class="card step" hidden>
+    <h2 id="wv-title">A gift wishlist</h2>
+    <p id="wv-sub" class="muted"></p>
+    <ul id="wv-list" class="wv-list"></ul>
+    <p id="wv-total" class="wv-total"></p>
+    <a href="/" class="btn primary">Make your own gift plan &rarr;</a>
+  </section>
+</main>
+
+<footer>
+  <p><b>How it works, honestly:</b> GiftSmith&rsquo;s four agents are a deterministic engine —
+    they score a hand-curated catalog of 72 real gift ideas and show their reasoning for every pick.
+    No API key, no waiting, no invented products — every gift is real and every price is honest.</p>
+  <p>Built for <b>Netlify Unwrapped, Track 1: Gifting</b>. The whole backend — all four agents —
+    runs on <b>Netlify Server</b>, a long-lived Node.js server. Free to use through December 31, 2026.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
