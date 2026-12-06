@@ -1,0 +1,22 @@
+{
+  "name": "giftsmith",
+  "version": "1.0.0",
+  "description": "GiftSmith — a four-agent AI gift concierge on Netlify Server. Netlify Unwrapped Track 1 (gifting).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "node netlify/server/index.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@netlify/server": "^0.1.6",
+    "netlify-cli": "^27.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
